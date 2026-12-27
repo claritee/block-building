@@ -9,3 +9,4 @@ Drag blocks onto the board, tap a block to turn or remove it, and save buildings
 No build step. Serve this folder with any static web server, for example `npx http-server`, and open the address it prints.
 
 `three.min.js` is [three.js](https://threejs.org) r147 (MIT license).
+The font is Baloo 2 (SIL Open Font License, see `baloo-2-LICENSE.txt`). Both are kept in this repo, so the game loads nothing from other sites.

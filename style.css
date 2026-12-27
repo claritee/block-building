@@ -1,3 +1,5 @@
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(baloo-2-600.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo-2-800.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#6d4c38;--cream:#fdf6e9;--sand:#f6ead2;--line:#c9a988;--icon:#94704f;font-family:"Baloo 2","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
