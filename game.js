@@ -191,11 +191,11 @@ function hit(rr, list, grow = 0) {
   if (best) best.p = rr.at(best.t, V());
   return best;
 }
-function aimSpot(px, py, rest, w, d) {  // the spot we would build on: pointing at any part of a block means "on top of it"
+function aimSpot(px, py, rest) {        // the spot under the finger; pointing at any part of a block means "on top of it"
   const rr = pointAt(px, py), h = hit(rr, rest, .55), t = -rr.origin.y/rr.direction.y;
   if (h && (t < 0 || h.t < t)) {
-    const p = h.p, mid = (v, lo, hi, s) => { const m = Math.min(s, hi - lo)/2; return clamp(v, lo + m, hi - m); };
-    p.x = mid(p.x, h.lo[0], h.hi[0], w); p.z = mid(p.z, h.lo[2], h.hi[2], d);
+    const p = h.p;
+    p.x = clamp(p.x, h.lo[0] + .01, h.hi[0] - .01); p.z = clamp(p.z, h.lo[2] + .01, h.hi[2] - .01);   // just inside the block, so it stacks
     return p;
   }
   return t > 0 ? rr.at(t, V()) : rr.at(90, V());
@@ -230,7 +230,7 @@ function hover(x, y) {
   drag.group.forEach(b => meshOf(b).visible = !away);
   if (away) { mark(); return wake(true); }
   drag.fromTray = false;
-  const {group, rel, rest} = drag, root = group[0], [w, d] = span(root), p = aimSpot(x + drag.dx, y + drag.dy, rest, w, d);
+  const {group, rel, rest} = drag, root = group[0], [w, d] = span(root), p = aimSpot(x + drag.dx, y + drag.dy, rest);
   let gx = p.x + N/2 - w/2, gz = p.z + N/2 - d/2;
   // keep the whole group on the plate
   let a = 0, b = N, c = 0, e = N;
