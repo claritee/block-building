@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Block Meadow</title>
+<meta name="claude:search" content="A 3D building game for young children with chunky studded toy bricks. Drag blocks from the toy tray onto a green plate, stack them, tap one to turn or remove it, drag a colour onto a block to paint it, and pick a small, medium or large board, save buildings to a picture shelf to reopen later. Soft pastel storybook look with a sunny sky and round cream picture buttons for tablet, phone or computer. Also: brick builder, stacking blocks, construction toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="game">
+  <div id="sky" aria-hidden="true"><i id="sun"></i>
+    <svg id="clouds" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMin slice"><defs><path id="cl" d="M20 100a32 32 0 0 1 8-63 50 50 0 0 1 90-12 38 38 0 0 1 58 24 27 27 0 0 1 4 51z"/></defs><g fill="#f6fbfd"><use href="#cl" x="250" y="190"/><use href="#cl" x="660" y="90" opacity=".85"/><use href="#cl" x="1080" y="230"/><use href="#cl" x="1390" y="70" opacity=".8"/><use href="#cl" x="-20" y="60" opacity=".8"/></g></svg>
+    <div id="grass"></div></div>
+  <section id="stage" aria-label="Building plate">
+    <canvas id="view"></canvas>
+    <p id="loading">Getting the blocks out…</p>
+    <nav id="bar">
+      <button id="b-save"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 9h6l2-3h8l2 3h6q2 0 2 2v13q0 2-2 2H4q-2 0-2-2V11q0-2 2-2zm12 2a6.300 6.300 0 1 0 .01 0zm0 3a3.300 3.300 0 1 1-.01 0z"/></svg></b>Save</button>
+      <button id="b-shelf"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M16 3 3 14h3v13q0 1 1 1h18q1 0 1-1V14h3zM13 28v-8h6v8z"/></svg></b>Open</button>
+      <button id="b-new"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="5" d="M16 6v20M6 16h20"/></svg></b>New</button>
+      <i></i>
+      <button id="b-idea"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#f9d06c" stroke-width="2.600" d="M12 21q0-3-2-5a7.500 7.500 0 1 1 12 0q-2 2-2 5z"/><path stroke-width="2.600" d="M12.500 25h7M14 28.500h4M16 1v0M4 11H3M29 11h-1"/></svg></b>Ideas</button>
+      <button id="b-undo"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4.500" d="M12 5 5 12l7 7M6 12h12a7 7 0 0 1 0 14h-5"/></svg></b>Undo</button>
+      <button id="b-bin"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M5 9h22M12.500 8V5h7v3M8 10l1.500 17h13L24 10M13.500 14.500l.5 8M18.500 14.500l-.5 8"/></svg></b>Clear</button>
+      <button id="b-sound" aria-pressed="true"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 12h6l7-6v20l-7-6H4z"/><g id="waves" stroke-width="2.800"><path d="M21 12q3 4 0 8M25 9q5 7 0 14"/></g><path id="mute" stroke-width="3" d="m22 12 7 8m0-8-7 8" hidden/></svg></b>Sound</button>
+    </nav>
+    <div id="left"><button id="b-size"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H5v7M20 27h7v-7M5 5l8 8M27 27l-8-8"/></svg></b>Board</button>
+      <button id="b-near" hidden><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="8.500"/><path stroke-width="4" d="m21 21 6 6"/></svg></b>Look</button></div>
+    <div id="sizes" role="radiogroup" aria-label="Board size" hidden></div>
+    <button id="b-turn"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 13a10 10 0 1 0 .8 6M26 5v8h-8"/></svg></b>Spin</button>
+    <button id="idea" hidden aria-label="Put this idea away"><canvas width="360" height="320"></canvas></button>
+    <div id="picked" hidden><button id="b-rot"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 13a10 10 0 1 0 .8 6M26 5v8h-8"/></svg></b>Turn</button><button id="b-del"><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="m9 9 14 14M23 9 9 23"/></svg></b>Remove</button></div>
+    <p id="toast" role="status"></p>
+  </section>
+  <aside id="tray" aria-label="Toy tray">
+    <div id="paints" role="radiogroup" aria-label="Colours"></div>
+    <div id="pieces"></div>
+    <p id="away">Put it back in the box</p>
+  </aside>
+</main>
+<section id="shelf" hidden aria-label="My buildings">
+  <header><h1>My buildings</h1><claude-share></claude-share><button id="b-close" aria-label="Back to building"><svg viewBox="0 0 32 32"><path d="m7 7 18 18M25 7 7 25" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button></header>
+  <div id="cards"></div>
+</section>
+<div id="ask" hidden role="dialog" aria-modal="true" aria-label="Throw this building away?"><div>
+  <p>Throw this one away?</p><canvas id="ask-pic" width="320" height="260"></canvas>
+  <footer><button id="ask-no" class="wide main">Keep it</button><button id="ask-yes" class="wide">Throw away</button></footer>
+</div></div>
+<div id="flash" hidden></div>
+<canvas id="snap" width="416" height="338" hidden></canvas>
+<canvas id="ghost" width="160" height="160" hidden></canvas>
+<script src="three.min.js"></script>
+<script src="pieces.js"></script>
+<script src="store.js"></script>
+<script src="game.js"></script>
+</body></html>
